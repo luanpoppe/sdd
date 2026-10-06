@@ -273,9 +273,29 @@ class MarkdownRenderer {
     html = html.replace(/(^|[^*\w])\*([^*]+)\*/g, '$1<em>$2</em>');
     html = html.replace(/(^|\s)_([^_]+)_(?=\s|$|[.,;:!?)])/g, '$1<em>$2</em>');
 
+    html = MarkdownRenderer.dimDiscarded(html);
+
     return html.replace(
       /\u0000(\d+)\u0000/g,
       (_match, index) => `<code>${MarkdownRenderer.escape(spans[Number(index)])}</code>`
+    );
+  }
+
+  /**
+   * A alternativa descartada perde peso visual.
+   *
+   * Numa decisao macro, "Decisao", "Por que" e "Alternativa descartada" saiam com
+   * exatamente o mesmo destaque — mesmo negrito, mesmo corpo. O olho nao tinha como
+   * separar o que vale do que foi deixado para tras, e a lista inteira lia como se
+   * tudo tivesse o mesmo peso.
+   *
+   * Vai daqui ate o fim da linha porque a alternativa e sempre a ultima parte do item:
+   * ela fecha a decisao, nunca abre.
+   */
+  static dimDiscarded(html) {
+    return html.replace(
+      MarkdownRenderer.DISCARDED,
+      (_match, rotulo, resto) => `<span class="discarded"><strong>${rotulo}</strong>${resto}</span>`
     );
   }
 
@@ -293,5 +313,10 @@ class MarkdownRenderer {
 }
 
 MarkdownRenderer.CHECK_STATE = { ' ': 'pending', '~': 'in-review', x: 'done' };
+
+// "Alternativa descartada", "Alternativas descartadas", "Opcao descartada", "Descartado".
+// O rotulo e escrito pelo agente, nao por um template, entao as variacoes entram todas.
+MarkdownRenderer.DISCARDED =
+  /<strong>((?:Alternativas?|Op(?:ção|ções|cao|coes))?\s*descartad[ao]s?)<\/strong>(.*)$/i;
 
 module.exports = { MarkdownRenderer };
