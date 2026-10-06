@@ -300,6 +300,17 @@ Por isso a resposta do `sdd_record_chunk` traz `files_without_depth` — os arqu
 
 A conta é feita sobre o **estado do chunk no banco**, não sobre o payload — o merge é incremental, então o que importa é o que o chunk tem no fim, não o que veio na chamada.
 
+## O método que ficou de fora — `symbol_gaps`
+
+Um arquivo pode ter `detail`, `highlights` e `symbols` e ainda assim estar incompleto: o método principal ganha item próprio, e o privado que ele chama — o que valida, o que normaliza, o que junta os ids — some. Quem revisa vê a chamada no trecho de código e não tem onde ler o que ela faz.
+
+A resposta do `sdd_record_chunk` traz `symbol_gaps`, um item por arquivo com lacuna:
+
+- **`cited_not_explained`** — método do próprio arquivo que aparece sendo chamado nos trechos destacados (`this.x(`, `MinhaClasse.x(`) ou citado em `calls`, e que não tem símbolo próprio. Grave o item dele, com exemplos, na segunda chamada.
+- **`calls_not_declared`** — método que **tem** item próprio e aparece sendo chamado, mas que nenhum símbolo declarou em `calls`. Acrescente o nome no `calls` de quem chama.
+
+Vindo lista não vazia, complete no mesmo passo, com o código em contexto — igual ao `files_without_depth`. Se o método for mesmo trivial pela regra de cima (getter, DTO, mapper de uma linha), ignore o aviso e siga: a tool não bloqueia nada, ela só garante que a omissão seja uma decisão e não um esquecimento.
+
 ## Explicação que não descreve mais o código
 
 Todo arquivo gravado no `sdd_record_chunk` leva um `content_hash` — sha256 dos bytes daquele momento, calculado pelo servidor, nunca pedido ao agente (o SDD Viewer recalcula o mesmo hash para comparar, e qualquer divergência de método marcaria tudo como desatualizado).

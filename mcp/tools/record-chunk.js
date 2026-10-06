@@ -3,6 +3,7 @@
 const { SddDb } = require('../db');
 const { SddRepo } = require('../repo');
 const { Log } = require('../log');
+const { SymbolGaps } = require('../symbol-gaps');
 const { ExplainWriter } = require('../explain');
 const { RECORD_CHUNK_DEFINITION } = require('./record-chunk-schema');
 const { FindingsWriter } = require('../findings');
@@ -43,6 +44,7 @@ class RecordChunkTool {
 
     const totals = RecordChunkTool.countDepth(files ?? []);
     const semProfundidade = RecordChunkTool.filesWithoutDepth(ctx.db, chunkPk);
+    const lacunas = SymbolGaps.forChunk(ctx.db, chunkPk);
 
     Log.info('chunk registrado', {
       change: args.change_id,
@@ -54,7 +56,8 @@ class RecordChunkTool {
       commit: Boolean(args.commit),
       findings: Array.isArray(args.code_review) ? args.code_review.length : 0,
       entities: Array.isArray(args.data_model) ? args.data_model.length : 0,
-      semProfundidade: semProfundidade.length
+      semProfundidade: semProfundidade.length,
+      lacunasDeSimbolo: lacunas.length
     });
 
     return {
@@ -65,7 +68,12 @@ class RecordChunkTool {
       // `highlights` e `symbols` são opcionais no schema e ficam no fim de um passo
       // longo da skill: sem esta resposta, esquecer deles não deixa rastro nenhum, e o
       // histórico nasce raso sem ninguém perceber.
-      files_without_depth: semProfundidade
+      files_without_depth: semProfundidade,
+      // Método do arquivo que o código destacado chama e que ficou sem item próprio, e
+      // cadeia interna que nenhum símbolo declarou em `calls`. Mesma razão do campo
+      // acima: a regra já existe no guia, mas nada a conferia, e o buraco só aparecia
+      // na revisão.
+      symbol_gaps: lacunas
     };
   }
 

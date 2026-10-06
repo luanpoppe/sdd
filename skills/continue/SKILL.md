@@ -319,6 +319,8 @@ Mande também, **só para o banco e sem imprimir no chat**: o `detail` (explica�
 
 **A tool cobra isso de volta.** A resposta do `sdd_record_chunk` traz `files_without_depth`: os arquivos de código do chunk que ficaram sem `detail`, sem `highlights` e sem `symbols` — nada além das duas frases do plano. Vindo lista não vazia, faça **uma segunda chamada** completando esses arquivos antes de imprimir o plano de revisão, ainda com o código em contexto. Arquivo de teste não entra na conta.
 
+A mesma resposta traz `symbol_gaps`: método do arquivo que o código destacado chama e que ficou sem item próprio (`cited_not_explained`), e cadeia interna que nenhum símbolo declarou em `calls` (`calls_not_declared`). Entra na mesma segunda chamada. Método realmente trivial pode ficar de fora — mas aí é decisão, não esquecimento.
+
 Um chunk sem profundidade não falha nada agora, e é justamente o problema: no viewer ele não tem "Entender melhor" para abrir, e ninguém descobre isso até querer reler o arquivo meses depois — quando o custo de reconstruir a explicação é o de reler o código todo.
 
 **g-ter) Contrato provisório que virou arquivo** — só quando a spec da `current_feature` tem a seção **"Contratos expostos"** com um contrato **escrito** (não referenciado), e um arquivo deste chunk passou a implementá-lo. Nesse caso, troque o bloco escrito pela referência ao arquivo real (`caminho:símbolo`), em uma linha. Nos demais chunks, pule em silêncio.
@@ -403,6 +405,7 @@ O que entra nessa regravação, além dos três resumos:
 - **Arquivo que deixou de fazer parte do chunk** (você reverteu a mudança nele) — sai com `drop: true`. Deixá-lo ali é pior que não tê-lo gravado: o registro afirma uma alteração que não existe mais.
 - **`symbols` de método cuja assinatura ou exemplos mudaram** — o exemplo de entrada/saída errado é o campo mais caro de todos, porque quem lê confia nele sem conferir o código.
 - **A resposta da tool traz `files_without_depth`**: se algum arquivo ficou sem `detail`, sem `highlights` e sem `symbols`, complete numa segunda chamada aqui mesmo, com o código ainda em contexto.
+- **E traz `symbol_gaps`**: método chamado no código destacado que ficou sem item próprio, ou `calls` que ninguém declarou. Complete na mesma segunda chamada.
 - **Arquivo de outro chunk que este ajuste tocou** — regrave também o registro daquele chunk, com o `chunk_id` dele. O `Faz`/`Conecta` de lá passou a descrever outra versão do arquivo, e é exatamente isso que faz o "arquivo mudou desde então" aparecer no viewer.
 
 Se o ajuste veio de uma **decisão** do usuário — "põe um CHECK no banco", "troca para hard delete", "esse campo passa a ser nulável" —, some um `sdd_record_event` (`kind: note`) com o porquê, e um `sdd_sync_change` se a decisão mudou um cenário da spec. Se a alteração corrigiu um achado do code review, feche-o no mesmo payload (`code_review` com `status: "corrigido"` + `resolution`).
