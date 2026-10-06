@@ -65,7 +65,7 @@ O chunk registrado no g-bis é o chunk **como ele estava naquele instante**. Se 
 
 Então, sempre que atender um pedido de alteração num chunk em revisão (ver `./state-machine.md`, "Perguntas/alterações durante a revisão"):
 
-1. **Rechame `sdd_record_chunk`** com **os arquivos que mudaram** — `does`/`connects`/`review_note` iguais à lista que você acabou de reimprimir, mais `detail` e `highlights` refletindo a mudança. A tool faz upsert por caminho: rechamar corrige, não duplica.
+1. **Rechame `sdd_record_chunk`** com **os arquivos que mudaram** — `does`/`connects`/`review_note` iguais à lista que você acabou de reimprimir, mais `detail`, `highlights` e `symbols` refletindo a mudança. A tool faz upsert por caminho: rechamar corrige, não duplica. O `symbols` é o que mais envelhece calado: assinatura alterada e exemplo de entrada/saída que deixou de bater são lidos como verdade por quem revisa depois.
 
    A regravação é **parcial e aditiva**, e isso muda o que você precisa mandar:
 
