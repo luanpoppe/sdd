@@ -1,6 +1,6 @@
 ---
 name: continue
-description: Avança UM passo no SDD `lp:*` da mudança ativa. Fluxo SEQUENCIAL POR FEATURE: para cada feature, primeiro gera spec → revisão → gera tasks → revisão → implementa chunks micro um a um. Só passa para a próxima feature quando a anterior está concluída. Use quando o usuário pedir "lp:continue", "próximo passo lp", ou "continuar a implementação".
+description: "Avança UM passo no SDD `lp:*` da mudança ativa. Fluxo SEQUENCIAL POR FEATURE: para cada feature, primeiro gera spec → revisão → gera tasks → revisão → implementa chunks micro um a um. Só passa para a próxima feature quando a anterior está concluída. Use quando o usuário pedir \"lp:continue\", \"próximo passo lp\", ou \"continuar a implementação\"."
 ---
 
 Você está avançando 1 passo no SDD. Siga a máquina de estados em `../../helpers/prompts/state-machine.md` e o estilo de grilling em `../../helpers/prompts/grill-snippet.md`.

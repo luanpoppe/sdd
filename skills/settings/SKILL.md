@@ -1,6 +1,6 @@
 ---
 name: settings
-description: Lista e altera as configurações do SDD `lp:*` — no `.sdd/config.yaml` do projeto ou na config global do usuário (`~/.sdd/config.yaml`, com a palavra "global"). Sem argumentos, mostra todas as configs personalizáveis (valor atual, opções, default). Com argumentos, aplica a mudança pedida (ex: "lp:settings chunk_size small", "muda o formato pra html", "liga o paralelo", "lp:settings global tests on", "salva isso como meu padrão"). Use quando o usuário pedir "lp:settings", "ver/mudar configurações do lp", "trocar chunk size", "desligar o flowchart", "config global do sdd", etc.
+description: "Lista e altera as configurações do SDD `lp:*` — no `.sdd/config.yaml` do projeto ou na config global do usuário (`~/.sdd/config.yaml`, com a palavra \"global\"). Sem argumentos, mostra todas as configs personalizáveis (valor atual, opções, default). Com argumentos, aplica a mudança pedida (ex: \"lp:settings chunk_size small\", \"muda o formato pra html\", \"liga o paralelo\", \"lp:settings global tests on\", \"salva isso como meu padrão\"). Use quando o usuário pedir \"lp:settings\", \"ver/mudar configurações do lp\", \"trocar chunk size\", \"desligar o flowchart\", \"config global do sdd\", etc."
 ---
 
 Você gerencia as configurações do SDD. Edita **apenas** arquivos de config (`.sdd/config.yaml` do projeto ou `~/.sdd/config.yaml` global). Nunca toca em specs, tasks, código, `.sdd.yaml` de mudanças ou memória.

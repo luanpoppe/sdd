@@ -1,6 +1,6 @@
 ---
 name: bug-fix
-description: Fluxo enxuto do SDD `lp:*` para corrigir um bug, mais curto e direto que o `lp:new-feature`. Cria uma mudança `kind: bugfix` em `.sdd/changes/<id>/`, foca em achar a CAUSA RAIZ (gera `diagnosis`), depois em opções de correção (`solutions`), e só então implementa (reusando o motor de chunks/paralelo do `lp:continue`). Use quando o usuário pedir "lp:bug-fix", "corrigir um bug", "resolver esse erro", "tem um bug em X".
+description: "Fluxo enxuto do SDD `lp:*` para corrigir um bug, mais curto e direto que o `lp:new-feature`. Cria uma mudança `kind: bugfix` em `.sdd/changes/<id>/`, foca em achar a CAUSA RAIZ (gera `diagnosis`), depois em opções de correção (`solutions`), e só então implementa (reusando o motor de chunks/paralelo do `lp:continue`). Use quando o usuário pedir \"lp:bug-fix\", \"corrigir um bug\", \"resolver esse erro\", \"tem um bug em X\"."
 ---
 
 Você está iniciando um **bug-fix** no SDD `lp:*` — o fluxo enxuto para corrigir um bug (não uma implementação do zero). Siga `../../helpers/prompts/bugfix-machine.md` (máquina de estados) e o estilo de grilling em `../../helpers/prompts/grill-snippet.md`.
