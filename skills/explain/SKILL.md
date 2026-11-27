@@ -95,6 +95,8 @@ Não pergunte "quer marcar como estudado?" ao fim de cada explicação. A fila �
 
 Na mesma chamada do fork, `sdd_record_explain` com `slug`, `title`, `path`, `summary`, `detail` (o que a busca precisa alcançar — conceitos, contrastes, armadilhas, **não** o HTML colado), `question` e `origin`.
 
+**Uma chamada por pergunta.** Cada chamada soma 1 à contagem do tema, então duas perguntas na mesma rodada viram duas chamadas. Juntá-las numa só deixa o banco contando menos perguntas que o HTML, e o `sdd_reindex` não corrige isso depois (ver Princípios).
+
 Marcar estudado é a mesma tool com `status: "estudado"`; ler a fila é `sdd_read_explain`.
 
 Com `mcp: off`/ausente: escreva o HTML e siga em silêncio, sem mencionar MCP. A fila continua funcionando — ela é lida do `data-status` dos arquivos em `~/.sdd/explain/`. Ver `../../helpers/prompts/mcp-guide.md`.
@@ -115,5 +117,8 @@ E volte ao que a conversa estava fazendo. Esta skill resolve o desvio e sai de c
 - **Registro automático só dentro de fluxo `lp:*` ativo.** Fora dele, só se o usuário pedir.
 - **Pergunta de operação não é conhecimento.** Na dúvida, não registre.
 - **Um tema por assunto, não por projeto.** A origem é metadado, não parte do nome.
-- **O arquivo é a verdade, o banco é índice.** Com o banco apagado ou com temas escritos enquanto o MCP estava desligado, `sdd_reindex` varre `~/.sdd/explain/` e reconstrói o índice a partir dos HTMLs — slug, título, status, resumo, contagem de perguntas e origens. É por isso que a fila do SDD Viewer volta a aparecer sem você reescrever nada.
+- **O arquivo é a verdade, o banco é índice.** O `sdd_reindex` varre `~/.sdd/explain/` e trata os temas de dois jeitos:
+  - **Tema que falta no banco** (banco apagado, ou tema escrito com o MCP desligado): entra com slug, título, status, resumo, contagem de perguntas e origens lidos do HTML. É por isso que a fila do SDD Viewer volta a aparecer sem você reescrever nada.
+  - **Tema que já está no banco**: só o status é corrigido. Contagem, resumo e origens não são relidos do HTML. Pergunta que faltou no banco se registra chamando `sdd_record_explain` de novo no mesmo slug.
+  - Servidor MCP iniciado antes de um `lp:auto-update` continua rodando o código antigo e pode nem varrer a pasta. Na dúvida, reinicie a sessão.
 - Não confunda com `lp:ask`, que responde sem gravar nada, e é justamente como o usuário pede uma resposta sem rastro.
